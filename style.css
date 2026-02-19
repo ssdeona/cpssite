@@ -136,7 +136,6 @@ body {
   cursor: pointer;
   flex-shrink: 0;
 }
-
 .nav-menu__item--active {  
   border: 2px solid rgba(65, 246, 215, 1);
   background-color: #FFFFFF;
