@@ -26,7 +26,152 @@ body {
   background-color: rgba(248, 248, 248, 1);
   color: #000000;
 }
+/*SIDEBAR*/
 
+  /* Боковая панель */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .sidebar__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Левая группа (крестик + логотип) */
+  .sidebar__top-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #444;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #ff3e79;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .icon-btn:hover {
+    opacity: 0.8;
+    filter: brightness(1.1);
+  }
+
+  .icon-btn img {
+    display: block;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .menu {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .menu a {
+    text-decoration: none;
+    color: #000000;  
+    font-size: 16px;
+    transition: 0.3s ease;
+    position: relative;
+    display: inline-block;
+    padding-left: 0;
+    line-height: 24px; /* Фиксированная высота строки для одинакового выравнивания */
+  }
+
+  /* Стили для первого пункта (Ремонт техники) */
+  .menu a:first-child {
+    color: #7e7e7e;  /* Серый цвет */
+    
+  }
+
+  .menu a:first-child::before {
+    content: '';
+    position: absolute;
+    left: -20px;  /* Полоска вплотную к левому краю */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 32px;
+    background-color: #41f6d7;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .menu a:hover {
+    color: #ff3e79;
+    opacity: 0.7;
+  }
+
+  .sidebar__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .sidebar__bottom-icons {
+    display: flex;
+    gap: 10px;  
+  }
+
+  .contacts {
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;  
+  }
+
+  .phone {
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .lang {
+    margin-top: 10px;
+  }
+
+  .lang span {
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .lang span:first-child {
+    color: #9e9e9e;
+  }
+
+  .lang span:hover {
+    opacity: 0.6;
+  }
 /*  HEADER */
 .header {
   background-color: #FFFFFF;
