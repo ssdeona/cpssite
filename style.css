@@ -27,8 +27,6 @@ body {
   color: #000000;
 }
 /*SIDEBAR*/
-
-  /* Боковая панель */
   .sidebar {
     position: fixed;
     top: 0;
@@ -50,7 +48,7 @@ body {
     justify-content: space-between;
   }
 
-  /* Левая группа (крестик + логотип) */
+  
   .sidebar__top-left {
     display: flex;
     align-items: center;
@@ -105,19 +103,19 @@ body {
     position: relative;
     display: inline-block;
     padding-left: 0;
-    line-height: 24px; /* Фиксированная высота строки для одинакового выравнивания */
+    line-height: 24px; 
   }
 
-  /* Стили для первого пункта (Ремонт техники) */
+ 
   .menu a:first-child {
-    color: #7e7e7e;  /* Серый цвет */
+    color: #7e7e7e;  
     
   }
 
   .menu a:first-child::before {
     content: '';
     position: absolute;
-    left: -20px;  /* Полоска вплотную к левому краю */
+    left: -20px;  
     top: 50%;
     transform: translateY(-50%);
     width: 4px;
