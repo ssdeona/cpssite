@@ -437,3 +437,225 @@ body {
     display: block;
   }
 }
+/*БЛОК РЕМОНТА ТЕХНИКИ*/
+.brands {
+    
+    margin: 0 ;
+}
+.brands__title {
+    background-color: #333;
+    padding:30px;
+    color: #7e7e82;
+    margin-bottom: 20px;
+    font-weight: normal;
+    text-transform: uppercase;
+    margin-top: 0;
+    border-top:3px solid #41F6D7;
+    background: linear-gradient(to right, rgba(248, 248, 248, 1), rgba(255, 255, 255, 1));
+}
+
+/* пк и планшет */
+.brands__list {
+  padding-left:30px;
+    padding-right:30px;
+    display: grid;
+    gap: 16px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+.brand {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 6px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+}
+
+.brand:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.brand img {
+    max-width: 80px;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+.brand__arrow {
+    width: 32px;
+    height: 32px;
+    border: 2px solid #41F6D7;
+    border-radius: 50%;
+   
+    padding: 6px;
+    color: #41F6D7;
+    flex-shrink: 0;
+}
+
+.brands__toggle {
+    margin-top: 16px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #7e7e82;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    position: relative;
+    padding-left: 20px;
+}
+
+.services__read-more-icon::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(135deg);
+    width: 8px;
+    height: 8px;
+    color: #41F6D7;
+    
+    transition: transform 0.3s;
+}
+
+.services__read-more-icon::before {
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+.brands-slider {
+    display: none;
+}
+.services__read-more {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.services__read-more-text {
+    white-space: nowrap;
+}
+.services__read-more-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+/* Поворот при открытом состоянии */
+.brands__toggle.open .services__read-more-icon {
+    transform: rotate(180deg);
+}
+/* десктоп */
+@media (min-width: 1121px) {
+    .brands__list {
+        grid-template-columns: repeat(4, 1fr);
+        max-height: 170px;
+    }
+    
+    .brands__list.open {
+        max-height: 300px; 
+    }
+}
+
+/* плашет */
+@media (min-width: 721px) and (max-width: 1120px) {
+    .brands__list {
+        grid-template-columns: repeat(3, 1fr);
+        max-height: 175px;
+    }
+    
+    .brands__list.open {
+        max-height: 400px;
+    }
+}
+
+/* мобилка*/
+@media (max-width: 720px) {
+
+    .brands__list {
+        display: none;
+    }
+    
+    .brands__toggle {
+        display: none;
+    }
+    
+    /* Показываем слайдер */
+    .brands-slider {
+        display: block;
+        overflow: hidden;
+        width: 100%;
+        padding-left: 16px;
+    }
+    
+    .swiper-wrapper {
+        display: flex;
+    }
+    
+    .swiper-slide {
+        width: 240px !important;
+        flex-shrink: 0;
+    }
+    
+    .swiper-slide .brand {
+        background: #fff;
+        border: 1px solid #eaeaea;
+        border-radius: 6px;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+    }
+    
+    .swiper-pagination {
+        position: relative;
+        margin-top: 16px;
+        display: flex;
+        justify-content: center;
+        bottom: 0 !important;
+    }
+    
+    .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        background: #dddddd;
+        opacity: 1;
+        margin: 0 4px;
+    }
+    
+    .swiper-pagination-bullet-active {
+        background-color: #41F6D7;
+    }
+     .brands-slider::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 64px;
+        height: 100%;
+        background: linear-gradient(to right, rgba(248, 248, 248, 0), #f8f8f8);
+        
+        z-index: 10;
+    }
+}
+
+/* очень маленькие экраны */
+@media (max-width: 320px) {
+    .brands-slider {
+        padding-left: 10px;
+    }
+    
+    .swiper-slide {
+        width: 200px !important;
+    }
+}
+
