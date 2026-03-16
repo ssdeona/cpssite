@@ -33,7 +33,7 @@ function initSwiper() {
             swiper = new Swiper(slider, {
                 slidesPerView: "auto",
                 spaceBetween: 16,
-
+                speed: 800,
                 pagination: {
                     el: ".swiper-pagination",
                     clickable: true,
