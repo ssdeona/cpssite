@@ -1,13 +1,13 @@
-// кнопка для десктопа и планшета
+// кнопка показать / скрыть бренды (десктоп и планшет)
 const btn = document.getElementById("toggleBrands");
 const list = document.getElementById("brandsList");
-const btnText = btn.querySelector('.services__read-more-text');
+const btnText = btn?.querySelector(".services__read-more-text");
 
 if (btn && list && btnText) {
     btn.addEventListener("click", () => {
         list.classList.toggle("open");
         btn.classList.toggle("open");
-        
+
         if (list.classList.contains("open")) {
             btnText.textContent = "Скрыть";
         } else {
@@ -16,50 +16,63 @@ if (btn && list && btnText) {
     });
 }
 
-// мобилка
+
+// переменная для swiper
 let swiper = null;
 
+
+// функция инициализации swiper
 function initSwiper() {
-    
-    if (window.innerWidth <= 720 && !swiper && typeof Swiper !== 'undefined') {
-        const sliderElement = document.querySelector(".brands-slider");
-        if (sliderElement) {
-            swiper = new Swiper(".brands-slider", {
+
+    if (window.innerWidth <= 720 && swiper === null) {
+
+        const slider = document.querySelector(".brands-slider");
+
+        if (slider) {
+
+            swiper = new Swiper(slider, {
                 slidesPerView: "auto",
                 spaceBetween: 16,
-                freeMode: true,
+
                 pagination: {
                     el: ".swiper-pagination",
                     clickable: true,
                 },
-                observer: true,
-                observeParents: true,
+
+                watchSlidesProgress: true,
                 watchOverflow: true,
             });
-            console.log('Swiper initialized on mobile');
+
+            console.log("Swiper initialized");
         }
     }
 }
 
 
-document.addEventListener('DOMContentLoaded', function() {
+// функция уничтожения swiper
+function destroySwiper() {
+
+    if (swiper !== null) {
+        swiper.destroy(true, true);
+        swiper = null;
+        console.log("Swiper destroyed");
+    }
+}
+
+
+// запуск после загрузки страницы
+document.addEventListener("DOMContentLoaded", () => {
     initSwiper();
 });
 
 
-let resizeTimer;
+// обработка изменения размера экрана
 window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-       
-        if (window.innerWidth > 720 && swiper) {
-            swiper.destroy(true, true);
-            swiper = null;
-            console.log('Swiper destroyed');
-        } 
-      
-        else if (window.innerWidth <= 720 && !swiper) {
-            initSwiper();
-        }
-    }, 250);
+
+    if (window.innerWidth <= 720) {
+        initSwiper();
+    } else {
+        destroySwiper();
+    }
+
 });
